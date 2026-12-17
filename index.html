@@ -21,7 +21,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- XLSX Library Bundle (xlsx-js-style) -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <!-- PowerPoint Export -->
     <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@latest/dist/pptxgen.bundle.js"></script>
 
@@ -609,30 +608,6 @@
             from { transform: translateX(0); }
             to { transform: translateX(-50%); }
         }
-
-        /* =========================================================
-           WHATSAPP AUTO UPDATE
-           ========================================================= */
-        .wa-auto-card{background:linear-gradient(145deg,rgba(17,28,51,.96),rgba(7,11,20,.92));border:1px solid rgba(0,229,255,.12);border-radius:18px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-        .wa-auto-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-        .wa-auto-stat{background:rgba(7,11,20,.5);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:11px}
-        .wa-auto-stat span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:#7E89A8;font-weight:800}
-        .wa-auto-stat strong{display:block;margin-top:5px;color:#fff;font:800 13px 'JetBrains Mono',monospace}
-        .wa-auto-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-        .wa-auto-btn{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;padding:8px 11px;border-radius:10px;font-size:10px;font-weight:800;cursor:pointer}
-        .wa-auto-btn:hover{background:rgba(0,229,255,.08);border-color:rgba(0,229,255,.25)}
-        .wa-auto-btn.primary{background:linear-gradient(90deg,#00D084,#00E5FF);color:#07101b;border:0}
-        .wa-auto-btn.danger{color:#FF6B84;border-color:rgba(255,77,109,.18)}
-        .wa-auto-form{display:grid;grid-template-columns:1.2fr 1.2fr .7fr;gap:8px;margin-top:10px}
-        .wa-auto-input{width:100%;background:rgba(7,11,20,.55);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:#fff;padding:9px 10px;font-size:10px;outline:none}
-        .wa-auto-input:focus{border-color:rgba(0,229,255,.4)}
-        .wa-auto-note{margin-top:9px;font-size:9px;color:#71809d;line-height:1.5}
-        .wa-auto-status{display:flex;align-items:center;gap:7px;font-size:9px;color:#B8C0D9;margin-top:10px}
-        .wa-auto-dot{width:7px;height:7px;border-radius:50%;background:#FFB800;box-shadow:0 0 10px rgba(255,184,0,.35)}
-        .wa-auto-dot.active{background:#00D084;box-shadow:0 0 10px rgba(0,208,132,.45)}
-        .wa-auto-dot.error{background:#FF4D6D;box-shadow:0 0 10px rgba(255,77,109,.45)}
-        @media(max-width:900px){.wa-auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wa-auto-form{grid-template-columns:1fr}}
-
 </style>
 </head>
 <body class="flex h-screen w-full overflow-hidden bg-bgPrimary">
@@ -669,12 +644,16 @@
                             <span class="flex-1">Stock Overview</span>
                         </button>
                     </li>
+                    <!-- Stock Activity External Menu -->
                     <li>
-                        <button id="nav-btn-whatsapp-auto" onclick="handleTabClick('whatsapp-auto')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all text-left group">
-                            <i class="ph-bold ph-whatsapp-logo text-xl group-hover:text-statusSuccess transition-colors"></i>
-                            <span class="flex-1">WhatsApp Auto Update</span>
-                            <i class="ph-bold ph-lock-key text-statusWarning private-lock-icon" title="Private Access"></i>
-                        </button>
+                        <a id="nav-btn-stock-activity"
+                           href="https://fg-logistics.github.io/Stock-Activity/"
+                           target="_self"
+                           class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all text-left group">
+                            <i class="ph-bold ph-arrows-left-right text-xl group-hover:text-accentCyan transition-colors"></i>
+                            <span class="flex-1">Stock Activity</span>
+                            <i class="ph-bold ph-arrow-square-out text-[13px] text-textSecondary/60 group-hover:text-accentCyan transition-colors"></i>
+                        </a>
                     </li>
                     <li>
                         <button id="nav-btn-ai-analyst" onclick="handleTabClick('ai-analyst')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all text-left group">
@@ -1122,7 +1101,9 @@
                     </div>
                 </div>
                 <div id="liveTickerAlert" class="hidden px-4 py-2.5 text-[10px] font-bold border-t border-statusDanger/20 bg-statusDanger/10 text-statusDanger"></div>
-            </section><!-- MAIN TAB CONTENT AREA -->
+            </section>
+
+            <!-- MAIN TAB CONTENT AREA -->
             <div id="mainViewContainer" class="w-full">
                 
                 <!-- TAB 1: STOCK MONITORING VIEW -->
@@ -1131,7 +1112,7 @@
                          Full-width table. The former right sidebar is moved
                          below the table; the table header/top controls remain unchanged. -->
                     <div class="w-full">
-                        <div id="stockReportCapture" class="glass-panel rounded-2xl flex flex-col overflow-hidden h-[500px] md:h-[620px] border border-borderMain w-full">
+                        <div class="glass-panel rounded-2xl flex flex-col overflow-hidden h-[500px] md:h-[620px] border border-borderMain w-full">
                             <div class="p-3 md:p-5 border-b border-borderMain bg-bgCard/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0">
                                 <div class="flex items-center gap-2 md:gap-3">
                                     <i class="ph-fill ph-table text-xl md:text-2xl text-accentCyan"></i>
@@ -1207,60 +1188,6 @@
                                     <span id="donutCenterLabel" class="text-[9px] md:text-[10px] text-textSecondary uppercase tracking-widest font-bold mt-1">Perubahan Stok</span>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: WHATSAPP AUTO UPDATE -->
-                <div id="view-whatsapp-auto" class="hidden w-full">
-                    <div class="glass-panel rounded-2xl border border-borderMain overflow-hidden w-full">
-                        <div class="p-4 md:p-6 border-b border-borderMain bg-bgCard/90">
-                            <div class="flex items-center gap-3">
-                                <div class="p-3 rounded-xl bg-statusSuccess/10 border border-statusSuccess/20">
-                                    <i class="ph-fill ph-whatsapp-logo text-statusSuccess text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-black text-white text-lg md:text-xl">WhatsApp Auto Update</h3>
-                                    <p class="text-[10px] md:text-xs text-textSecondary mt-1">Automatic screenshot Stock Overview + caption 15 menit setelah update data baru.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-4 md:p-6">
-<!-- WHATSAPP AUTO UPDATE PANEL -->
-            <section id="whatsappAutoPanel" class="wa-auto-card">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <i class="ph-fill ph-whatsapp-logo text-statusSuccess text-xl"></i>
-                            <h3 class="text-sm md:text-base font-black text-white">WhatsApp Auto Update</h3>
-                            <span class="text-[8px] px-2 py-1 rounded-full bg-statusSuccess/10 border border-statusSuccess/20 text-statusSuccess font-black tracking-widest">AUTO</span>
-                        </div>
-                        <p class="text-[9px] text-textSecondary mt-1">Kirim screenshot Stock Overview + caption otomatis 15 menit setelah update data baru.</p>
-                    </div>
-                    <div class="wa-auto-actions mt-0">
-                        <button id="waAutoTestBtn" class="wa-auto-btn primary" onclick="waAutoSendNow(true)"><i class="ph-bold ph-paper-plane-tilt"></i> Test Send</button>
-                        <button class="wa-auto-btn" onclick="waAutoSendNow(false)"><i class="ph-bold ph-paper-plane"></i> Send Now</button>
-                        <button id="waAutoToggleBtn" class="wa-auto-btn" onclick="waAutoToggle()"><i class="ph-bold ph-toggle-left"></i> Active</button>
-                    </div>
-                </div>
-                <div class="wa-auto-grid mt-3">
-                    <div class="wa-auto-stat"><span>Update Data</span><strong id="waLastUpdateStat">--:-- WIB</strong></div>
-                    <div class="wa-auto-stat"><span>Next Send</span><strong id="waNextSendStat">--:-- WIB</strong></div>
-                    <div class="wa-auto-stat"><span>Countdown</span><strong id="waCountdownStat">--:--</strong></div>
-                    <div class="wa-auto-stat"><span>Last Send</span><strong id="waLastSentStat">Belum ada</strong></div>
-                </div>
-                <div class="wa-auto-form">
-                    <input id="waWebhookUrl" class="wa-auto-input" value="https://lms-wa-stock-report.abihabudin-02.workers.dev/send" placeholder="Cloudflare Worker /send URL" title="Endpoint Worker Fonnte">
-                    <input id="waGroupId" class="wa-auto-input" placeholder="Opsional: override Group ID (kosong = pakai Secret Worker)">
-                    <input id="waDelayMinutes" class="wa-auto-input" type="number" min="1" value="15" placeholder="Delay menit">
-                </div>
-                <div class="wa-auto-form" style="grid-template-columns:1fr 1fr;">
-                    <input id="waCaptionTemplate" class="wa-auto-input" value="Selamat pagi\nBerikut update Stok FG {date}, update terakhir pukul {time} WIB.\nTerima kasih">
-                    <input id="waScreenshotTarget" class="wa-auto-input" value="#stockReportCapture" placeholder="Element screenshot">
-                </div>
-                <div class="wa-auto-status"><span id="waAutoDot" class="wa-auto-dot"></span><span id="waAutoStatusText">Menunggu sinkronisasi data baru...</span></div>
-                <div class="wa-auto-note">Mode otomatis berjalan selama halaman LMS tetap terbuka. Setiap update data baru memulai countdown 15 menit. Screenshot diambil dari tabel Finished Goods Stock Summary dan dikirim ke Cloudflare Worker → Fonnte. Group ID boleh dikosongkan agar Worker memakai Secret <b>WA_GROUP_ID</b>.</div>
-            </section>
                         </div>
                     </div>
                 </div>
@@ -2118,258 +2045,8 @@
             document.getElementById('transStartSum').value = todayStr;
             document.getElementById('transEndSum').value = todayStr;
 
-            waAutoLoadCfg();
-            waAutoLoadSent();
             fetchData();
         });
-
-
-        /* =========================================================
-           WHATSAPP AUTO UPDATE ENGINE
-           ========================================================= */
-        const WA_AUTO_KEY = 'LMS_WA_AUTO_CONFIG_V2';
-        const WA_AUTO_SEEN_KEY = 'LMS_WA_LAST_SEEN_UPDATE_V1';
-        let waAutoTimer = null;
-        let waAutoCountdownTimer = null;
-        let waAutoEnabled = true;
-        let waAutoLastScheduledUpdate = null;
-
-        function waAutoCfg(){
-            return {
-                webhook: (document.getElementById('waWebhookUrl')?.value || 'https://lms-wa-stock-report.abihabudin-02.workers.dev/send').trim(),
-                groupId: (document.getElementById('waGroupId')?.value || '').trim(),
-                delay: Math.max(1, Number(document.getElementById('waDelayMinutes')?.value || 15)),
-                caption: document.getElementById('waCaptionTemplate')?.value || 'Selamat pagi\nBerikut update Stok FG {date}, update terakhir pukul {time} WIB.\nTerima kasih',
-                target: document.getElementById('waScreenshotTarget')?.value || '#stockReportCapture'
-            };
-        }
-
-        function waAutoSaveCfg(){
-            try { localStorage.setItem(WA_AUTO_KEY, JSON.stringify(waAutoCfg())); } catch(e) {}
-        }
-
-        function waAutoLoadCfg(){
-            try {
-                const c = JSON.parse(localStorage.getItem(WA_AUTO_KEY) || '{}');
-                if(c.webhook !== undefined) document.getElementById('waWebhookUrl').value = c.webhook;
-                if(c.groupId !== undefined) document.getElementById('waGroupId').value = c.groupId;
-                if(c.delay !== undefined) document.getElementById('waDelayMinutes').value = c.delay;
-                if(c.caption !== undefined) document.getElementById('waCaptionTemplate').value = c.caption;
-                if(c.target !== undefined) document.getElementById('waScreenshotTarget').value = c.target;
-            } catch(e) {}
-        }
-
-        function waAutoFormatDateTime(){
-            const date = document.getElementById('kpiTimeDisplay')?.innerText || '-- --- ----';
-            const time = document.getElementById('kpiClockDisplay')?.innerText?.replace(/\s*WIB\s*$/,'') || '--:--';
-            return {date,time};
-        }
-
-        function waAutoBuildCaption(isTest=false){
-            const {date,time}=waAutoFormatDateTime();
-            let t=(document.getElementById('waCaptionTemplate')?.value||'').trim();
-            t=t.replaceAll('{date}',date).replaceAll('{time}',time);
-            if(isTest) t='[TEST AUTO UPDATE]\n'+t;
-            return t;
-        }
-
-        function waAutoSetStatus(text,type='wait'){
-            const dot=document.getElementById('waAutoDot');
-            const el=document.getElementById('waAutoStatusText');
-            if(el) el.textContent=text;
-            if(dot) dot.className='wa-auto-dot '+(type==='active'?'active':type==='error'?'error':'');
-        }
-
-        function waAutoPersistSent(ts,token){
-            localStorage.setItem('LMS_WA_LAST_SENT',JSON.stringify({ts,token}));
-            const el=document.getElementById('waLastSentStat');
-            if(el) el.textContent=ts;
-        }
-
-        function waAutoLoadSent(){
-            try{
-                const x=JSON.parse(localStorage.getItem('LMS_WA_LAST_SENT')||'null');
-                if(x?.ts){ const el=document.getElementById('waLastSentStat'); if(el) el.textContent=x.ts; }
-            }catch(e){}
-        }
-
-        function waAutoClearTimers(){
-            if(waAutoTimer) clearTimeout(waAutoTimer);
-            if(waAutoCountdownTimer) clearInterval(waAutoCountdownTimer);
-            waAutoTimer=null;
-            waAutoCountdownTimer=null;
-        }
-
-        function waAutoToggle(){
-            waAutoEnabled=!waAutoEnabled;
-            const b=document.getElementById('waAutoToggleBtn');
-            if(b) b.innerHTML=waAutoEnabled?'<i class="ph-bold ph-toggle-left"></i> Active':'<i class="ph-bold ph-toggle-right"></i> Paused';
-            if(!waAutoEnabled) waAutoClearTimers();
-            waAutoSetStatus(waAutoEnabled?'Menunggu update data baru...':'Auto update dijeda.','wait');
-            if(waAutoEnabled && waAutoLastScheduledUpdate) waAutoScheduleFromLastUpdate();
-        }
-
-        function waAutoScheduleFromLastUpdate(){
-            if(!waAutoEnabled || !waAutoLastScheduledUpdate) return;
-            const delayMs=waAutoCfg().delay*60000;
-            const due=waAutoLastScheduledUpdate.getTime()+delayMs;
-            const wait=Math.max(0,due-Date.now());
-            waAutoClearTimers();
-
-            const nextEl=document.getElementById('waNextSendStat');
-            const countEl=document.getElementById('waCountdownStat');
-            const updEl=document.getElementById('waLastUpdateStat');
-            if(updEl) updEl.textContent=waAutoLastScheduledUpdate.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-            if(nextEl) nextEl.textContent=new Date(due).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-
-            const updateCountdown=()=>{
-                const rem=Math.max(0,due-Date.now());
-                const m=Math.floor(rem/60000), sec=Math.floor((rem%60000)/1000);
-                if(countEl) countEl.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
-                if(rem<=0 && waAutoCountdownTimer){ clearInterval(waAutoCountdownTimer); waAutoCountdownTimer=null; }
-            };
-            updateCountdown();
-            waAutoCountdownTimer=setInterval(updateCountdown,1000);
-            waAutoTimer=setTimeout(()=>waAutoSendNow(false),wait);
-            waAutoSetStatus(`Auto send ${new Date(due).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})} WIB.`,'active');
-        }
-
-        async function waAutoCapture(){
-            if(typeof html2canvas!=='function') throw new Error('html2canvas belum tersedia.');
-            const selector=waAutoCfg().target;
-            const target=document.querySelector(selector);
-            if(!target) throw new Error('Element screenshot tidak ditemukan: '+selector);
-
-            // Target berada di Stock Overview yang biasanya tersembunyi saat
-            // menu WhatsApp Auto Update sedang dibuka. Buka sementara untuk capture.
-            const hiddenAncestors=[];
-            let node=target;
-            while(node){
-                if(node.classList?.contains('hidden')){
-                    hiddenAncestors.push(node);
-                    node.classList.remove('hidden');
-                }
-                node=node.parentElement;
-            }
-
-            try{
-                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-                const canvas=await html2canvas(target,{
-                    backgroundColor:'#070B14',
-                    scale:1.2,
-                    useCORS:true,
-                    logging:false,
-                    scrollX:0,
-                    scrollY:0,
-                    windowWidth:Math.max(document.documentElement.clientWidth, target.scrollWidth || 0)
-                });
-                // JPEG lebih ringan untuk pengiriman WhatsApp/Fonnte.
-                return canvas.toDataURL('image/jpeg',0.86);
-            } finally {
-                hiddenAncestors.reverse().forEach(el=>el.classList.add('hidden'));
-            }
-        }
-
-        async function waAutoSendNow(isTest=false){
-            waAutoSaveCfg();
-            const cfg=waAutoCfg();
-            if(!cfg.webhook){showToast('WhatsApp','Isi Webhook URL terlebih dahulu.','warning');return;}
-
-            waAutoClearTimers();
-            waAutoSetStatus('Membuat screenshot Stock Overview...','active');
-
-            try{
-                const imageBase64=await waAutoCapture();
-                const {date,time}=waAutoFormatDateTime();
-                const payload={
-                    source:'LMS Stock Monitoring',
-                    target:cfg.groupId || undefined,
-                    message:waAutoBuildCaption(isTest),
-                    imageBase64,
-                    filename:'FG-Stock-Update.jpg',
-                    dataDate:date,
-                    dataTime:time,
-                    sentAt:new Date().toISOString(),
-                    test:isTest
-                };
-
-                waAutoSetStatus('Mengirim screenshot + caption ke Fonnte...','active');
-                const res=await fetch(cfg.webhook,{
-                    method:'POST',
-                    headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify(payload)
-                });
-                const raw=await res.text();
-                let data={};
-                try{data=raw?JSON.parse(raw):{};}catch(e){data={raw};}
-                if(!res.ok || data.success===false){
-                    throw new Error(data.error||data.message||`HTTP ${res.status}`);
-                }
-
-                const nowLabel=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-                const token=waAutoLastScheduledUpdate?waAutoLastScheduledUpdate.toISOString():null;
-                waAutoPersistSent(nowLabel,token);
-                if(waAutoLastScheduledUpdate){
-                    localStorage.setItem(WA_AUTO_SEEN_KEY,waAutoLastScheduledUpdate.toISOString());
-                }
-                waAutoSetStatus(isTest?'Test WhatsApp + screenshot berhasil dikirim.':'WhatsApp + screenshot berhasil dikirim.','active');
-                showToast('WhatsApp','Screenshot dan caption berhasil dikirim.','success');
-            }catch(err){
-                console.error('WhatsApp Auto Update:',err);
-                waAutoSetStatus('Gagal: '+String(err.message||err),'error');
-                showToast('WhatsApp Error',String(err.message||err).slice(0,180),'error');
-            } finally {
-                if(!isTest){
-                    const nextEl=document.getElementById('waNextSendStat');
-                    const countEl=document.getElementById('waCountdownStat');
-                    if(nextEl) nextEl.textContent='Menunggu update baru';
-                    if(countEl) countEl.textContent='--:--';
-                }
-            }
-        }
-
-        function waAutoOnDataUpdated(dateStr,timeStr){
-            if(!timeStr || timeStr==='--:--') return;
-
-            // Parse robustly from the displayed dashboard timestamp.
-            let d=new Date(`${dateStr} ${timeStr}`);
-            if(isNaN(d.getTime())){
-                const now=new Date();
-                const m=/^(\d{2}):(\d{2})$/.exec(timeStr.trim());
-                if(m){ d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Number(m[1]),Number(m[2]),0,0); }
-            }
-            if(isNaN(d.getTime())) return;
-
-            const token=d.toISOString();
-            const seen=localStorage.getItem(WA_AUTO_SEEN_KEY);
-
-            // First load only establishes the current update as the baseline.
-            // Auto send starts on the next genuinely new data timestamp.
-            if(!seen){
-                localStorage.setItem(WA_AUTO_SEEN_KEY,token);
-                const updEl=document.getElementById('waLastUpdateStat');
-                if(updEl) updEl.textContent=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-                waAutoSetStatus('Sinkronisasi aktif. Menunggu update data berikutnya...','wait');
-                return;
-            }
-
-            if(seen===token){
-                const updEl=document.getElementById('waLastUpdateStat');
-                if(updEl) updEl.textContent=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-                return;
-            }
-
-            waAutoLastScheduledUpdate=d;
-            localStorage.setItem(WA_AUTO_SEEN_KEY,token);
-
-            const sent=JSON.parse(localStorage.getItem('LMS_WA_LAST_SENT')||'null');
-            if(sent?.token===token){
-                waAutoSetStatus('Update ini sudah dikirim. Menunggu update berikutnya.','wait');
-                return;
-            }
-
-            waAutoScheduleFromLastUpdate();
-        }
 
         function updateClock() {
             const now = new Date();
@@ -2386,7 +2063,6 @@
             document.getElementById('tableSubtitle').innerText = subtitleText;
             if(document.getElementById('tableSubtitleOnly')) document.getElementById('tableSubtitleOnly').innerText = subtitleText;
             document.getElementById('syncTimestamp').innerText = `Data Time: ${lastUpdateTimeStr} WIB`;
-            try { waAutoOnDataUpdated(lastUpdateDateStr,lastUpdateTimeStr); } catch(e) { console.warn('WA Auto scheduler:',e); }
         }
 
         function showToast(title, msg, type = 'success') {
@@ -6493,10 +6169,20 @@
 
         function buildAIDataPayload() {
             const d = buildAIAnalyticsData();
+            const rawRows = (typeof transactionRawData !== 'undefined' && Array.isArray(transactionRawData?.rows))
+                ? transactionRawData.rows : [];
             return {
                 ...d,
-                transactionRows: (transactionRawData.rows||[]).slice(-200),
-                generatedAt: new Date().toISOString()
+                transactionRows: rawRows.slice(-200),
+                generatedAt: new Date().toISOString(),
+                source: 'LMS FINISHED GOODS STOCK',
+                validation: {
+                    totalFGTon: Number(d.totalFGTon) || 0,
+                    totalFGZak: Number(d.totalFGZak) || 0,
+                    activeSku: Number(d.activeSku) || 0,
+                    totalTransactionRows: rawRows.length,
+                    totalDailyRecords: Array.isArray(d.dailyTrend) ? d.dailyTrend.length : 0
+                }
             };
         }
 
@@ -6900,71 +6586,104 @@
 
         async function runAIStockAnalysis(event) {
             if (event) { event.preventDefault(); event.stopPropagation(); }
-            const btn=document.getElementById('aiAnalyzeBtn');
-            const status=document.getElementById('aiStatusText');
-            const result=document.getElementById('aiResult');
+            const btn = document.getElementById('aiAnalyzeBtn');
+            const status = document.getElementById('aiStatusText');
+            const result = document.getElementById('aiResult');
+            const originalButton = btn ? btn.innerHTML : '';
+            let timeoutId = null;
+            let controller = null;
+            const escapeHTML = value => String(value ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
             try {
-                if (!btn || !status || !result) throw new Error('Komponen AI Analyst tidak ditemukan di halaman.');
-                btn.disabled=true;
-                btn.innerHTML='<i class="ph-bold ph-spinner-gap animate-spin"></i> Analyzing...';
-                status.innerText='Menyiapkan data KPI, trend, SKU, segment, risiko dan action plan...';
+                if (!btn || !status || !result) {
+                    throw new Error('Komponen AI Analyst tidak ditemukan. Pastikan halaman AI Analyst sudah dimuat.');
+                }
+                if (!Array.isArray(summaryData)) throw new Error('Data master stock belum siap (summaryData). Klik Sync terlebih dahulu.');
+                if (!Array.isArray(transactionRecords)) throw new Error('Data transaksi belum siap (transactionRecords). Klik Sync terlebih dahulu.');
 
-                // Visuals are best-effort; an exception here must not prevent the AI request.
-                try { updateAIVisuals(); } catch (visualErr) { console.warn('Visual update warning:', visualErr); }
+                btn.disabled = true;
+                btn.innerHTML = '<i class="ph-bold ph-spinner-gap animate-spin"></i> Analyzing...';
+                status.innerText = 'Menyiapkan data KPI, trend, SKU, segment, dan risiko...';
+                result.innerHTML = '<div class="prose-ai">AI sedang membaca data dashboard. Mohon tunggu...</div>';
 
-                const endpoint=(localStorage.getItem('LMS_AI_PROXY_ENDPOINT')||AI_PROXY_ENDPOINT||'').trim();
-                if(!endpoint || endpoint.includes('YOUR-WORKER-NAME')) {
-                    throw new Error('Worker AI belum dikonfigurasi. Gunakan endpoint /analyze Cloudflare Worker.');
+                try { if (typeof updateAIVisuals === 'function') updateAIVisuals(); }
+                catch (visualErr) { console.warn('AI visual update warning:', visualErr); }
+
+                const endpoint = (localStorage.getItem('LMS_AI_PROXY_ENDPOINT') || AI_PROXY_ENDPOINT || '').trim().replace(/\/$/, '');
+                if (!/^https:\/\/.+\/analyze$/i.test(endpoint)) {
+                    throw new Error('Endpoint Cloudflare Worker tidak valid. Format harus HTTPS dan berakhiran /analyze. Periksa Gemini Settings.');
                 }
 
-                const payload=buildAIDataPayload();
-                status.innerText='Mengirim data ke Cloudflare Worker dan Gemini...';
+                const payload = buildAIDataPayload();
+                const hasStock = Number(payload.totalFGTon) > 0 || Number(payload.totalFGZak) > 0;
+                const hasTransactions = Number(payload.validation?.totalTransactionRows) > 0;
+                if (!hasStock && !hasTransactions) {
+                    throw new Error('Data dashboard masih kosong. Jalankan Sync Google Sheets dan pastikan data Finished Goods serta transaksi sudah terbaca.');
+                }
 
                 const prompt = `Anda adalah Senior Supply Chain & Warehouse Executive Analyst untuk perusahaan manufaktur mortar.
-Buat analisis komprehensif berdasarkan DATA DASHBOARD JSON berikut. Jangan mengarang angka. Gunakan Bahasa Indonesia profesional, jelas dan bernilai untuk Management Review.
+Analisis JSON dashboard berikut secara akurat. Jangan mengarang angka; jika data tidak tersedia, tulis "data belum tersedia". Gunakan Bahasa Indonesia profesional dan berorientasi keputusan manajemen.
 
-STRUKTUR OUTPUT WAJIB DAN DETAIL:
-A. EXECUTIVE SUMMARY (2-3 paragraf): kondisi stok, arah trend, kapasitas, implication terhadap operasi.
-B. PERFORMANCE ANALYSIS: IN vs OUT, net movement, average/day, peak day, pressure/accumulation.
-C. STOCK POSITION & CAPACITY: total FG, utilisasi gudang, buffer, concentration.
-D. SKU ANALYSIS: top stock, top outflow, fast/slow movement bila data mendukung, prioritas SKU.
-E. SEGMENT ANALYSIS: kontribusi segment, konsentrasi dan implication.
-F. RISK ALERT: 5 risiko paling material, masing-masing sertakan alasan/angka pendukung.
-G. ROOT CAUSE / INTERPRETATION: jelaskan pola yang terlihat; tandai interpretasi yang bukan fakta langsung.
-H. RECOMMENDED ACTION: 7 tindakan prioritas, pisahkan immediate (0-3 hari), short term (mingguan), monitoring.
-I. MANAGEMENT TAKEAWAY: 5 bullet keputusan utama untuk meeting.
+STRUKTUR OUTPUT:
+A. EXECUTIVE SUMMARY: kondisi stok, arah trend, kapasitas dan dampak operasional.
+B. PERFORMANCE ANALYSIS: IN vs OUT, net movement, rata-rata harian, hari puncak, akumulasi.
+C. STOCK POSITION & CAPACITY: total FG, utilisasi gudang, buffer dan konsentrasi stok.
+D. SKU ANALYSIS: top stock, top movement, fast/slow moving hanya jika didukung data.
+E. SEGMENT ANALYSIS: kontribusi segment dan konsentrasi.
+F. RISK ALERT: lima risiko material dengan angka atau alasan pendukung.
+G. ROOT CAUSE / INTERPRETATION: pisahkan fakta data dan interpretasi.
+H. RECOMMENDED ACTION: tujuh tindakan prioritas; immediate 0-3 hari, short term mingguan, dan monitoring.
+I. MANAGEMENT TAKEAWAY: lima keputusan utama untuk meeting.
 
-Jangan hanya mengulang angka. Jelaskan 'so what', dampak operasional dan keputusan yang seharusnya diambil.
-DATA:
+DATA DASHBOARD JSON:
 ${JSON.stringify(payload)}`;
 
-                const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GEMINI_MODEL,prompt,data:payload})});
-                const raw=await res.text();
-                let data={};
-                try { data=raw ? JSON.parse(raw) : {}; } catch(e) { throw new Error(`Respons Worker bukan JSON: ${raw.slice(0,300)}`); }
-                if(!res.ok) throw new Error(data?.error||data?.message||`HTTP ${res.status}`);
-                const text=(data.analysis||data.text||data.output_text||'').trim();
-                if(!text) throw new Error(`Worker berhasil tetapi tidak mengembalikan teks analisis. Respons: ${raw.slice(0,500)}`);
-
-                result.innerHTML=`<div class="prose-ai"><div class="ai-provenance"><span><i class="ph-fill ph-sparkle"></i> GEMINI ${data.model||GEMINI_MODEL}</span><span>Executive Analysis</span></div>${renderAIText(text)}</div>`;
-                status.innerText='Analisis komprehensif AI selesai. Scroll ke bawah untuk Executive Management Analysis.';
-                showToast('AI Analysis','Analisis komprehensif berhasil dibuat.','success');
-                document.getElementById('aiFinalAnalysisSection')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } catch(err) {
-                console.error('AI Analyst Error:', err);
-                if (status) status.innerText=`AI gagal digunakan: ${err.message}`;
-                if (result) {
-                    result.innerHTML=`<div class="prose-ai"><div class="ai-provenance"><span><i class="ph-fill ph-warning"></i> AI ERROR</span><span>Diagnostic</span></div><p class="text-statusWarning"><strong>Analisis belum berhasil dijalankan.</strong></p><p>${String(err.message||err).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p><p>Visual dashboard tetap tersedia. Perbaiki error ini lalu klik Analyze kembali.</p></div>`;
+                status.innerText = `Mengirim ${payload.validation.totalTransactionRows} baris transaksi dan ringkasan stok ke AI...`;
+                controller = new AbortController();
+                timeoutId = setTimeout(() => controller.abort(), 90000);
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model: GEMINI_MODEL, prompt, data: payload }),
+                    signal: controller.signal
+                });
+                const raw = await response.text();
+                let data;
+                try { data = raw ? JSON.parse(raw) : {}; }
+                catch (_) { throw new Error(`Worker mengirim respons bukan JSON (HTTP ${response.status}): ${raw.slice(0, 350)}`); }
+                if (!response.ok) {
+                    throw new Error(data?.error || data?.message || `Cloudflare Worker gagal. HTTP ${response.status}.`);
                 }
-                showToast('AI Error', String(err.message||err).slice(0,120), 'warning');
+                const analysisText = String(data.analysis || data.text || data.output_text || data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join(String.fromCharCode(10)) || '').trim();
+                if (!analysisText) {
+                    throw new Error(`Worker merespons tetapi teks analisis kosong. Periksa format respons Worker. Detail: ${raw.slice(0, 350)}`);
+                }
+
+                result.innerHTML = `<div class="prose-ai"><div class="ai-provenance"><span><i class="ph-fill ph-sparkle"></i> GEMINI ${escapeHTML(data.model || GEMINI_MODEL)}</span><span>Executive Analysis</span></div>${renderAIText(analysisText)}</div>`;
+                status.innerText = 'Analisis AI berhasil dibuat berdasarkan data dashboard.';
+                if (typeof showToast === 'function') showToast('AI Analysis', 'Analisis berhasil dibuat.', 'success');
+                document.getElementById('aiFinalAnalysisSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (err) {
+                console.error('AI Analyst Error:', err);
+                const message = err?.name === 'AbortError'
+                    ? 'Permintaan AI melewati batas waktu 90 detik. Periksa Worker/Gemini lalu coba kembali.'
+                    : (err?.message || String(err));
+                if (status) status.innerText = `AI gagal digunakan: ${message}`;
+                if (result) {
+                    result.innerHTML = `<div class="prose-ai"><div class="ai-provenance"><span><i class="ph-fill ph-warning"></i> AI ERROR</span><span>Diagnostic</span></div><p class="text-statusWarning"><strong>Analisis belum berhasil dijalankan.</strong></p><p>${escapeHTML(message)}</p><p>Pastikan data sudah tersinkron, URL Worker benar, Worker aktif, CORS mengizinkan domain dashboard, dan API key tersimpan sebagai Worker Secret.</p></div>`;
+                }
+                if (typeof showToast === 'function') showToast('AI Error', message.slice(0, 120), 'warning');
             } finally {
-                if (btn) { btn.disabled=false; btn.innerHTML='<i class="ph-bold ph-sparkle"></i> Analyze'; }
+                if (timeoutId) clearTimeout(timeoutId);
+                if (btn) { btn.disabled = false; btn.innerHTML = originalButton || '<i class="ph-bold ph-sparkle"></i> Analyze'; }
             }
         }
 
         // Semua menu selain Stock Overview wajib login.
         const LOCKED_TABS = [
-            'ai-analyst', 'whatsapp-auto', 'detail', 'summary-only', 'actual-vs-so', 'plan-delivery',
+            'ai-analyst', 'detail', 'summary-only', 'actual-vs-so', 'plan-delivery',
             'exec-report', 'exec-report-detail', 'offtake', 'pallet',
             'trans-detail', 'trans-summary', 'stok-sig'
         ];
@@ -7030,19 +6749,19 @@ ${JSON.stringify(payload)}`;
             activeMainTab = tabName;
             const kpiContainer = document.getElementById('kpiContainer'), actionControls = document.getElementById('generalActionControls');
             
-            if (['detail', 'summary-only', 'actual-vs-so', 'plan-delivery', 'offtake', 'pallet', 'exec-report', 'exec-report-detail', 'trans-detail', 'trans-summary', 'stok-sig', 'ai-analyst', 'whatsapp-auto'].includes(tabName)) { 
+            if (['detail', 'summary-only', 'actual-vs-so', 'plan-delivery', 'offtake', 'pallet', 'exec-report', 'exec-report-detail', 'trans-detail', 'trans-summary', 'stok-sig', 'ai-analyst'].includes(tabName)) { 
                 if(kpiContainer) kpiContainer.classList.add('hidden'); 
             } else { 
                 if(kpiContainer) kpiContainer.classList.remove('hidden'); 
             }
             
-            if(['actual-vs-so', 'plan-delivery', 'exec-report', 'exec-report-detail', 'trans-detail', 'trans-summary', 'stok-sig', 'whatsapp-auto'].includes(tabName)) { 
+            if(['actual-vs-so', 'plan-delivery', 'exec-report', 'exec-report-detail', 'trans-detail', 'trans-summary', 'stok-sig'].includes(tabName)) { 
                 if(actionControls) actionControls.classList.add('hidden'); 
             } else { 
                 if(actionControls) actionControls.classList.remove('hidden'); 
             }
             
-            const allTabs = ['stock', 'ai-analyst', 'detail', 'summary-only', 'actual-vs-so', 'plan-delivery', 'exec-report', 'exec-report-detail', 'offtake', 'pallet', 'trans-detail', 'trans-summary', 'stok-sig', 'whatsapp-auto'];
+            const allTabs = ['stock', 'ai-analyst', 'detail', 'summary-only', 'actual-vs-so', 'plan-delivery', 'exec-report', 'exec-report-detail', 'offtake', 'pallet', 'trans-detail', 'trans-summary', 'stok-sig'];
             allTabs.forEach(t => {
                 const view = document.getElementById(`view-${t}`), btn = document.getElementById(`nav-btn-${t}`);
                 if(t === tabName) {
@@ -7082,7 +6801,6 @@ ${JSON.stringify(payload)}`;
 
             const pTitle = document.getElementById('pageTitle'), pSub = document.getElementById('pageSubTitle'), icon = document.getElementById('pageTitleIcon'), iconContainer = document.getElementById('pageTitleIconContainer');
             if(tabName === 'stock') { pTitle.innerText = 'Finished Goods Stock Overview'; pSub.innerText = 'Real-time FG Analytics & Stock Monitoring Report'; icon.className = 'ph-fill ph-chart-polar text-2xl md:text-3xl text-accentCyan'; iconContainer.className = 'p-2.5 md:p-3.5 bg-gradient-to-br from-accentPurple/20 to-accentCyan/10 border border-accentPurple/30 rounded-xl md:rounded-2xl shadow-glow-purple'; }
-            else if(tabName === 'whatsapp-auto') { pTitle.innerText = 'WhatsApp Auto Update'; pSub.innerText = 'Automatic WhatsApp Group notification with Stock Overview screenshot'; icon.className = 'ph-fill ph-whatsapp-logo text-2xl md:text-3xl text-statusSuccess'; iconContainer.className = 'p-2.5 md:p-3.5 bg-gradient-to-br from-statusSuccess/20 to-emerald-600/10 border border-statusSuccess/30 rounded-xl md:rounded-2xl shadow-glow-green'; }
             else if(tabName === 'ai-analyst') { pTitle.innerText = 'AI Stock Intelligence Dashboard'; pSub.innerText = 'Comprehensive MTD Finished Goods analysis, visual analytics & executive management insight'; icon.className = 'ph-fill ph-sparkle text-2xl md:text-3xl text-accentPurple'; iconContainer.className = 'p-2.5 md:p-3.5 bg-gradient-to-br from-accentPurple/20 to-pink-500/10 border border-accentPurple/30 rounded-xl md:rounded-2xl shadow-glow-purple'; }
             else if(tabName === 'detail') { pTitle.innerText = 'Detail Master Data Stok'; pSub.innerText = 'Rincian Operasional & Master Item'; icon.className = 'ph-fill ph-database text-2xl md:text-3xl text-accentPurple'; iconContainer.className = 'p-2.5 md:p-3.5 bg-gradient-to-br from-accentPurple/20 to-accentCyan/10 border border-accentPurple/30 rounded-xl md:rounded-2xl shadow-glow-purple'; }
             else if(tabName === 'summary-only') { pTitle.innerText = 'Ringkasan Stok Overview'; pSub.innerText = 'Tabel Ringkasan Stok Finished Goods'; icon.className = 'ph-fill ph-table text-2xl md:text-3xl text-accentCyan'; iconContainer.className = 'p-2.5 md:p-3.5 bg-gradient-to-br from-accentPurple/20 to-accentCyan/10 border border-accentPurple/30 rounded-xl md:rounded-2xl shadow-glow-purple'; }
@@ -7681,4 +7399,8 @@ ${JSON.stringify(payload)}`;
     });
     </script>
 </body>
-</html>
+</html            updateLiveStockTicker();
+>
+<script>
+setInterval(()=>{ try{ if(typeof updateLiveStockTicker==='function') updateLiveStockTicker(); }catch(e){} }, 60000);
+</script>
